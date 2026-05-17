@@ -1,0 +1,21 @@
+Charging Protocols for NASA ARC Battery Analysis
+
+Section 1: Standard CC-CV Charging Protocol
+
+Lithium-ion cells in the NASA ARC battery family are charged with a standard constant-current, constant-voltage protocol. The constant-current phase charges the cell at a 1C rate until the terminal voltage reaches 4.2 V. For a 2 Ah cell, 1C corresponds to 2 A. In practice, the charge current may be selected lower to reduce heat generation, but the control objective is the same: deliver current while voltage rises smoothly toward the upper voltage limit. Once the cell reaches 4.2 V, the charger enters the constant-voltage phase. The voltage is held at 4.2 V while current naturally tapers as the cell approaches full state of charge. The charge is complete when current drops to 0.05C, which is 0.1 A for a 2 Ah cell. A typical complete charge time is approximately 2.5 hours for a healthy 2 Ah cell. Charging should occur inside a temperature window of 10 C to 40 C.
+
+Section 2: Temperature-Compensated Charging
+
+Temperature compensation protects the cell from lithium plating, excessive gas generation, and accelerated degradation. Above 40 C, charge current should be reduced by 50 percent because internal side reactions become more active and heat removal becomes more difficult. Below 10 C, charge current should be reduced by 30 percent and the constant-voltage phase should be extended because charge acceptance is slower. Charging above 45 C must be suspended entirely and reported as fault F-04. The optimal charging temperature is 20 C to 25 C, where lithium transport, impedance, and thermal behavior are most stable. A charger should monitor temperature continuously and should not rely only on starting temperature.
+
+Section 3: Capacity Thresholds and Replacement Criteria
+
+The rated capacity for the NASA ARC test batteries is 2.0 Ah. A practical replacement threshold is 80 percent of rated capacity, or 1.6 Ah. Below this point, the battery may still operate, but voltage sag and runtime uncertainty become more significant. The end-of-life definition is often 70 percent capacity retention, or 1.4 Ah for a 2 Ah cell. A warranty-style criterion may require 80 percent retention after 500 cycles under rated operating conditions. In the NASA dataset, many cells are intentionally cycled until failure or near-failure, so the observed capacity trajectory is expected to cross maintenance and end-of-life thresholds.
+
+Section 4: Fast Charging Considerations
+
+Fast charging can be useful during emergency operation but should not be the routine charging method for cells used in reliability-sensitive systems. The maximum fast charge rate is 2C, equivalent to 4.0 A for a 2 Ah cell. Fast charging accelerates degradation by approximately 15 to 20 percent because higher current increases polarization, heat generation, and lithium plating risk. It should be reserved for operational cases where rapid availability matters more than long-term life. Temperature monitoring is mandatory during fast charge. If cell temperature rises quickly or approaches 40 C, the charger should reduce current. If temperature exceeds 45 C, charging must stop and fault F-04 should be recorded.
+
+Section 5: State of Charge Management
+
+State of charge management affects both performance and life. The optimal storage SOC is 40 to 60 percent because this range reduces electrode stress and limits calendar aging. Prolonged storage at 100 percent SOC should be avoided, especially at elevated temperature, because it accelerates electrolyte oxidation and capacity loss. Deep discharge below 20 percent SOC increases degradation rate and makes undervoltage more likely under load. SOC estimation with Coulomb counting can achieve approximately plus or minus 3 percent accuracy when current sensors are calibrated and capacity estimates are updated. For operational systems, SOC should be interpreted together with voltage, current, temperature, and measured capacity.

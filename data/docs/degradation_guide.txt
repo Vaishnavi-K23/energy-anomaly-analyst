@@ -1,0 +1,21 @@
+Battery Degradation Guide
+
+Section 1: Capacity Fade Mechanisms
+
+Capacity fade in lithium-ion batteries results from several interacting electrochemical mechanisms. Solid electrolyte interphase growth, usually called SEI layer growth, is the primary cause of calendar aging. The SEI forms on the negative electrode and consumes cyclable lithium. A stable SEI protects the cell, but continued growth reduces available capacity and increases impedance. Lithium plating occurs when lithium deposits on the anode surface rather than intercalating into the graphite structure. It is most likely at low temperatures, high charge rates, or high state of charge. Plating causes capacity loss and may create internal short circuit risk. Electrolyte decomposition becomes significant above 60 C and produces gases, impedance growth, and loss of conductivity. Active material loss occurs during repeated cycling as electrode particles crack, lose electrical contact, or become mechanically isolated.
+
+Section 2: Anomaly Detection Thresholds
+
+Operational anomaly detection converts degradation knowledge into measurable thresholds. A capacity drop rate greater than 2 percent per cycle indicates accelerated aging and should trigger maintenance review. Rolling standard deviation of capacity above 0.05 Ah is an instability signal, especially when the battery had previously shown smooth capacity decline. Voltage efficiency below 0.92 suggests internal resistance increase, because the measured operating voltage is falling relative to the maximum voltage available in the cycle. Thermal stress above 10 C per cycle indicates a cooling system issue or abnormal heat generation. These thresholds should not be interpreted independently. A small voltage efficiency change with stable temperature may be normal, while voltage efficiency loss plus rising temperature and falling capacity indicates a stronger degradation pattern.
+
+Section 3: Remaining Useful Life Estimation
+
+Remaining useful life, or RUL, estimates how many cycles remain before a battery reaches a defined capacity threshold. Linear extrapolation from the last 10 cycles is simple and often provides about plus or minus 15 percent accuracy when degradation is nearly linear. For batteries past 50 percent capacity fade, an exponential fit can perform better, with approximately plus or minus 10 percent accuracy, because degradation may accelerate near end of life. The cycle counting method estimates remaining cycles to the 80 percent threshold by dividing remaining usable capacity by the average recent capacity drop rate. A practical formula is RUL = (current_capacity - 1.6) / avg_drop_rate for a 2 Ah cell with an 80 percent threshold at 1.6 Ah. The formula assumes avg_drop_rate is positive capacity loss per cycle.
+
+Section 4: Early Warning Indicators
+
+Early warning indicators often appear before a hard threshold is crossed. Capacity fade acceleration means the second derivative of capacity is greater than zero when capacity loss is expressed as a positive rate. A changing voltage curve shape, especially flattening or steepening of the discharge plateau, can indicate active material loss or increased resistance. Impedance rise is frequently correlated with capacity fade and can be tracked through Re and Rct measurements. Temperature rise during same-load discharge cycles is a warning that the cell is generating more internal heat for the same useful output. A battery with stable capacity but increasing temperature and impedance should still be considered at risk.
+
+Section 5: Maintenance Recommendations
+
+Maintenance should become more frequent as capacity fade approaches operational limits. Inspect the battery at 20 percent capacity fade, which corresponds to 1.6 Ah for a 2 Ah cell. Replace the battery at the 80 percent threshold when mission reliability matters, even if the cell can continue operating. Log all fault events for trend analysis, including voltage faults, overtemperature, rapid capacity drop, and impedance rise. A monthly capacity verification test is recommended for systems in storage or intermittent use. The verification test should record capacity, voltage curve shape, maximum temperature, and any deviation from the expected current profile.

@@ -1,0 +1,35 @@
+Battery Fault Manual
+
+Section 1: Voltage Fault Conditions
+
+Voltage is the most immediate electrical indicator of unsafe lithium-ion battery operation. During discharge, any measured cell voltage below 2.5 V is classified as a deep discharge fault. In this project fault taxonomy, that condition is fault code F-02 and requires immediate disconnection of the load. Continuing to draw current below 2.5 V can drive copper dissolution, internal impedance growth, irreversible capacity loss, and in severe cases internal short circuit risk. A discharge cycle that approaches this region should be treated as unsafe even if temperature remains normal.
+
+Voltage trend is also important. A voltage drop rate exceeding 0.05 V per cycle indicates an accelerated degradation warning. This may appear before absolute undervoltage is reached, especially in batteries with rising internal resistance. Voltage recovery after rest is another diagnostic signal. If open circuit voltage after a rest period recovers to less than 3.0 V, the cell likely has permanent capacity loss and should be removed from demanding service. During charging, any voltage above 4.3 V is overvoltage fault F-01. Charging must stop immediately because overvoltage can accelerate electrolyte oxidation, gas generation, and thermal instability.
+
+Section 2: Complete Fault Code Reference
+
+F-01: Overvoltage greater than 4.3 V during charge. Action: stop charging, isolate charger, verify voltage sensor calibration, and inspect charge controller settings.
+
+F-02: Undervoltage below 2.5 V during discharge. Action: disconnect the load immediately, quarantine the cell, and do not recharge until diagnostic review.
+
+F-03: Overcurrent greater than 2.5 A continuous. Action: reduce load, inspect current control hardware, and verify that the operating profile matches the battery rating.
+
+F-04: Overtemperature greater than 45 C. Action: cooling required. Stop high-power operation, move the cell to a safe thermal environment, and monitor temperature decay.
+
+F-05: Capacity fade greater than 40 percent from rated. Action: schedule replacement and prevent use in critical missions.
+
+F-06: Impedance rise greater than 200 percent from baseline. Action: run diagnostic impedance testing and compare Re and Rct trends.
+
+F-07: Rapid capacity drop rate greater than 2 percent per cycle. Action: alert maintenance and increase inspection frequency.
+
+Section 3: Fault Severity Levels
+
+Critical faults require immediate action and include F-01, F-02, and F-04. These faults can create direct safety hazards because they indicate unsafe voltage or thermal operating states. Warning faults require scheduled action and include F-03, F-05, and F-06. These faults may not demand instant shutdown in every operating mode, but they should trigger maintenance planning and reduced operating stress. Monitor faults are logged and trended; F-07 belongs in this class unless it occurs with voltage collapse, overtemperature, or severe capacity loss.
+
+Section 4: Recommended Actions per Fault
+
+For F-01, stop the charger, disconnect the cell from the charge bus, verify that pack voltage and cell voltage agree, and check whether the charger entered constant voltage control correctly. Escalate if the voltage remains above 4.25 V after rest. For F-02, disconnect the load, record minimum voltage, measure recovery voltage after rest, and quarantine the cell if recovery is below 3.0 V. For F-03, reduce current demand, inspect wiring, and verify load profile. For F-04, stop current flow, provide cooling, and escalate if temperature continues rising after isolation. For F-05, compare current capacity to rated capacity and schedule replacement. For F-06, repeat impedance measurement and investigate resistance growth. For F-07, validate the capacity calculation and look for sudden shifts in voltage, current, and temperature.
+
+Section 5: Sensor Reading Interpretation
+
+Voltage, current, and temperature must be interpreted together. Low voltage below 2.5 V with normal current indicates deep discharge. Low voltage with high current may indicate overcurrent stress plus voltage sag. High temperature above 45 C with moderate current indicates cooling failure or internal resistance growth. Overvoltage above 4.3 V during charge indicates charger control failure. Capacity fade above 40 percent combined with impedance rise above 200 percent indicates end-of-life behavior. Rapid capacity drop above 2 percent per cycle with rising thermal stress is a strong warning that the battery is degrading faster than expected and should be removed from service-critical operation.

@@ -1,0 +1,21 @@
+NASA ARC Battery Test Procedures
+
+Section 1: Test Setup
+
+The NASA Ames Research Center battery aging dataset was generated using cylindrical 18650 lithium-ion cells with approximately 2 Ah rated capacity and 3.6 V nominal voltage. The cells were tested under controlled conditions to study degradation, capacity fade, impedance growth, and end-of-life behavior. Ambient temperatures included 4 C, 24 C, and 43 C, allowing researchers to observe cold, room temperature, and elevated-temperature cycling. The tests used a custom battery prognostics testbed at NASA Ames. The testbed measured voltage, current, temperature, capacity, and impedance-related variables over repeated charge, discharge, and impedance cycles. Each cycle file in the dataset records detailed sensor measurements for one operation, while the metadata file maps cycle files to battery identifiers, test type, ambient temperature, capacity, and impedance values.
+
+Section 2: Charge Procedure
+
+The charge procedure followed a controlled constant-current, constant-voltage pattern. In the constant-current phase, the battery was charged at 1.5 A until terminal voltage reached 4.2 V. This current is below a full 1C rate for a 2 Ah cell, reducing stress while still producing practical charge times. After reaching 4.2 V, the charger entered the constant-voltage phase and held the cell at 4.2 V until current dropped below 20 mA. The taper current criterion ensured that the cell was near full charge before the next discharge test. A rest period of 1 hour was applied between charge and discharge so voltage relaxation and thermal stabilization could occur.
+
+Section 3: Discharge Procedure
+
+The discharge procedure used constant-current discharge at 2 A. This load corresponds to approximately 1C for a 2 Ah cell. Discharge continued until the cell reached the cutoff voltage of 2.7 V. Capacity was measured as ampere-hours delivered to cutoff, making it the primary health metric for cycle aging. The discharge files include measured voltage, measured current, measured temperature, load current, load voltage, and time. A rest period of 1 hour followed discharge. This rest interval reduced carryover effects between cycles and allowed the testbed to observe recovery behavior.
+
+Section 4: Impedance Measurement
+
+Impedance measurements were performed using electrochemical impedance spectroscopy at 1 kHz. The dataset reports Re, the electrolyte resistance, and Rct, the charge transfer resistance. These variables help distinguish capacity loss from resistance-related performance degradation. Impedance was measured periodically, approximately every 5 cycles, to track impedance growth as batteries aged. Rising Re can indicate electrolyte degradation or contact issues, while rising Rct can indicate electrode interface degradation and slower charge transfer kinetics.
+
+Section 5: End of Life Criteria
+
+The test was stopped when capacity fell below 1.4 Ah, which is 70 percent of the 2 Ah rated capacity. Depending on temperature and cell condition, end of life was typically reached between 100 and 200 cycles. Batteries B0005 through B0007 were tested at 24 C and reached approximately 168 cycles to end of life. Batteries B0029 through B0032 were tested at 43 C and reached roughly 40 cycles to end of life, demonstrating accelerated degradation under elevated temperature. The NASA dataset is therefore useful for modeling capacity fade, anomaly detection, and remaining useful life under multiple stress conditions.

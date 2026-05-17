@@ -1,0 +1,21 @@
+Battery Failure Mode Analysis
+
+Section 1: Lithium Plating
+
+Lithium plating occurs when metallic lithium deposits on the anode surface instead of intercalating into the anode material. It is most common at low temperature below 10 C or at high charge rates above 1C. The risk increases when the cell is near full state of charge because the anode has less available intercalation capacity. A detection signature is a voltage dip during rest after charge, sometimes accompanied by abnormal capacity loss in the next discharge. The impact includes permanent capacity loss, increased impedance, and internal short circuit risk if plated lithium forms dendritic structures. Prevention requires temperature-compensated charging, reduced current in cold conditions, and avoiding repeated fast charging.
+
+Section 2: Electrolyte Decomposition
+
+Electrolyte decomposition is accelerated above 60 C or below -20 C, where chemical stability is reduced. It can also be promoted by overvoltage charging and repeated high-temperature operation. A common signature is impedance rise without proportional capacity fade. In this pattern, the cell may still deliver reasonable capacity at low load but performs poorly under high current because internal resistance has increased. Detection requires monitoring Re and Rct values over cycles. Rising electrolyte resistance suggests conductivity loss or degraded electrolyte pathways, while rising charge transfer resistance suggests electrode interface deterioration. Once electrolyte decomposition begins, it is typically irreversible.
+
+Section 3: Separator Degradation
+
+Separator degradation is caused by mechanical stress, manufacturing defects, dendrite growth, or thermal events. The separator prevents direct contact between electrodes while allowing ion transport. Damage to this layer can create internal short circuit risk. Detection signatures include sudden voltage collapse, unexpected self-discharge, and rapid temperature spike during otherwise normal operation. This is a critical fault because it may progress quickly to thermal runaway. A battery suspected of separator degradation should be disconnected, isolated, and replaced immediately. It should not be returned to service after a simple recharge.
+
+Section 4: Calendar vs Cycle Aging
+
+Calendar aging is capacity loss during storage or rest. At room temperature and 50 percent state of charge, calendar aging may proceed at approximately 2 to 4 percent per year. Higher storage temperature and high SOC accelerate this loss. Cycle aging is capacity loss per charge-discharge cycle. Under optimal conditions, cycle aging may proceed at roughly 0.05 to 0.1 percent per cycle, but high temperature, high current, and deep discharge increase the rate. Combined aging is non-linear because storage conditions influence how the battery responds to later cycling. The NASA dataset captures cycle aging primarily because batteries were repeatedly charged, discharged, and periodically measured until degradation was apparent.
+
+Section 5: Sensor-Based Early Detection
+
+Sensor patterns can provide early evidence of failure. In voltage data, a flat discharge curve that becomes steeper indicates active material loss or rising resistance. In current data, reduced efficiency or abnormal current response suggests increased internal resistance or control problems. In temperature data, a rise during a normal load indicates increased heat generation and possible thermal runaway risk if cooling is inadequate. In capacity data, a sudden step down can indicate a lithium plating event, measurement fault, or internal damage. The strongest failure predictions usually come from combinations: capacity step down plus voltage sag, impedance rise plus thermal stress, or temperature spike plus voltage collapse.
