@@ -37,7 +37,14 @@ def render_chat_tab() -> None:
         st.chat_message("user").write(query)
         with st.spinner("Routing to specialist agents..."):
             result = load_planner().run(query)
-        st.chat_message("assistant").write(result["answer"])
+        answer = result["answer"]
+        if "Agent stopped" in answer:
+            answer = (
+                "The agent had trouble processing that query. "
+                "Try being more specific, for example: "
+                "'What is the health status of battery B0005?'"
+            )
+        st.chat_message("assistant").write(answer)
         with st.expander("Agent trace"):
             st.write("Agents used:", result["agents_used"])
             st.write("Tools used:", result["tools_used"])

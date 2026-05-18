@@ -60,6 +60,11 @@ class PlannerAgent:
 
         for route in routes:
             result = self._get_agent(route).run(query)
+            if "Agent stopped" in result["answer"]:
+                result["answer"] = (
+                    "Agent encountered an issue. "
+                    "Please try rephrasing your question."
+                )
             answers.append(f"[{route}]\n{result['answer']}")
             tools_used.extend(result.get("tools_called", []))
 

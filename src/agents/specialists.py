@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -49,6 +50,24 @@ Question: {input}
 Thought: {agent_scratchpad}"""
 
 
+ANOMALY_PROMPT = """You are a battery analyst.
+Answer the question using the tools provided.
+Always end with "Final Answer:" followed by your answer.
+
+Tools: {tools}
+Tool names: {tool_names}
+
+Question: {input}
+Thought: I need to check the battery data.
+Action: get_battery_status
+Action Input: {{"battery_id": "B0005"}}
+Observation: (tool result will appear here)
+Thought: I have the information needed.
+Final Answer: (your answer here)
+
+{agent_scratchpad}"""
+
+
 def get_llm() -> Any:
     """Return Anthropic, OpenAI, or local Ollama depending on available config."""
     project_root = Path(__file__).resolve().parents[2]
@@ -76,41 +95,60 @@ class BaseSpecialistAgent:
 
     name = "BaseSpecialist"
     tools: list[Any] = []
+    prompt_template = REACT_TEMPLATE
 
     def __init__(self) -> None:
         """Initialize the specialist LLM and ReAct executor."""
         self.llm = get_llm()
-        prompt = PromptTemplate.from_template(REACT_TEMPLATE).partial(agent_name=self.name)
+        prompt = PromptTemplate.from_template(self.prompt_template)
+        if "{agent_name}" in self.prompt_template:
+            prompt = prompt.partial(agent_name=self.name)
         agent = create_react_agent(self.llm, self.tools, prompt)
         self.executor = AgentExecutor(
             agent=agent,
             tools=self.tools,
-            max_iterations=4,
-            handle_parsing_errors=True,
+            max_iterations=3,
+            max_execution_time=30,
+            handle_parsing_errors="Please provide Final Answer now.",
             return_intermediate_steps=True,
             verbose=False,
         )
 
     def run(self, query: str) -> dict[str, Any]:
         """Run the specialist on a query and return answer, tools called, and steps."""
-        result = self.executor.invoke({"input": query})
-        steps = result.get("intermediate_steps", [])
-        tools_called = []
-        formatted_steps = []
-        for action, observation in steps:
-            tool_name = getattr(action, "tool", "unknown")
-            tools_called.append(tool_name)
-            formatted_steps.append(
-                {
-                    "tool": tool_name,
-                    "tool_input": getattr(action, "tool_input", ""),
-                    "observation": str(observation),
-                }
-            )
+        try:
+            result = self.executor.invoke({"input": query})
+            answer = result.get("output", "")
+            if not answer or "Agent stopped" in answer or len(answer) < 10:
+                raise ValueError("Agent failed to produce answer")
+            steps = result.get("intermediate_steps", [])
+            tools_called = [getattr(step[0], "tool", "unknown") for step in steps]
+            if not steps or all(tool_name == "_Exception" for tool_name in tools_called):
+                raise ValueError("Agent did not call a useful tool")
+            return {
+                "answer": answer,
+                "tools_called": tools_called,
+                "steps": len(steps),
+            }
+        except Exception:
+            return self._fallback(query)
+
+    def _extract_battery_id(self, query: str, default: str = "B0005") -> str:
+        """Extract a battery id from text, falling back to a default."""
+        battery_match = re.search(r"B\d{4}", query, flags=re.IGNORECASE)
+        return battery_match.group().upper() if battery_match else default
+
+    def _extract_cycle_count(self, query: str, default: int = 20) -> int:
+        """Extract a cycle count from text, falling back to a default."""
+        cycle_match = re.search(r"(\d+)\s*(?:cycles?|cycle)", query, flags=re.IGNORECASE)
+        return int(cycle_match.group(1)) if cycle_match else default
+
+    def _fallback(self, query: str) -> dict[str, Any]:
+        """Return a generic fallback response when a specialist fails."""
         return {
-            "answer": result.get("output", ""),
-            "tools_called": tools_called,
-            "steps": formatted_steps,
+            "answer": "Agent encountered an issue. Please try rephrasing your question.",
+            "tools_called": [],
+            "steps": 0,
         }
 
 
@@ -119,6 +157,17 @@ class AnomalyAgent(BaseSpecialistAgent):
 
     name = "AnomalyAgent"
     tools = [run_anomaly_check, query_sensor_data, get_battery_status]
+    prompt_template = ANOMALY_PROMPT
+
+    def _fallback(self, query: str) -> dict[str, Any]:
+        """Fallback to direct battery status lookup."""
+        battery_id = self._extract_battery_id(query)
+        tool_result = get_battery_status.invoke({"battery_id": battery_id})
+        return {
+            "answer": tool_result,
+            "tools_called": ["get_battery_status"],
+            "steps": 1,
+        }
 
 
 class RetrieverAgent(BaseSpecialistAgent):
@@ -127,12 +176,34 @@ class RetrieverAgent(BaseSpecialistAgent):
     name = "RetrieverAgent"
     tools = [search_battery_docs]
 
+    def _fallback(self, query: str) -> dict[str, Any]:
+        """Fallback to direct documentation search."""
+        tool_result = search_battery_docs.invoke({"query": query})
+        return {
+            "answer": tool_result,
+            "tools_called": ["search_battery_docs"],
+            "steps": 1,
+        }
+
 
 class ForecastAgent(BaseSpecialistAgent):
     """Specialist for capacity forecasting and remaining useful life questions."""
 
     name = "ForecastAgent"
     tools = [forecast_capacity, query_sensor_data, get_battery_status]
+
+    def _fallback(self, query: str) -> dict[str, Any]:
+        """Fallback to direct capacity forecast."""
+        battery_id = self._extract_battery_id(query)
+        n_cycles = self._extract_cycle_count(query, default=20)
+        tool_result = forecast_capacity.invoke(
+            {"battery_id": battery_id, "n_cycles": n_cycles}
+        )
+        return {
+            "answer": tool_result,
+            "tools_called": ["forecast_capacity"],
+            "steps": 1,
+        }
 
 
 if __name__ == "__main__":
