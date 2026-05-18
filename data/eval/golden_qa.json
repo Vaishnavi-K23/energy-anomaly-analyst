@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What voltage defines fault code F-02 during discharge?",
+    "ground_truth": "F-02 is undervoltage below 2.5 V during discharge, requiring immediate disconnection.",
+    "relevant_docs": ["battery_fault_manual.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What action is required for F-01 overvoltage?",
+    "ground_truth": "Stop charging when voltage exceeds 4.3 V during charge.",
+    "relevant_docs": ["battery_fault_manual.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What is the replacement threshold for a 2 Ah NASA ARC battery?",
+    "ground_truth": "Replace at 80 percent of rated capacity, which is 1.6 Ah for a 2 Ah cell.",
+    "relevant_docs": ["charging_protocols.txt", "degradation_guide.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What is the end-of-life definition in Ah for a 2 Ah cell?",
+    "ground_truth": "End of life is 70 percent capacity retention, or 1.4 Ah.",
+    "relevant_docs": ["charging_protocols.txt", "nasa_test_procedures.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What cutoff voltage was used in NASA discharge tests?",
+    "ground_truth": "NASA discharge tests used a 2.7 V cutoff voltage.",
+    "relevant_docs": ["nasa_test_procedures.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What current was used for the NASA discharge procedure?",
+    "ground_truth": "The NASA discharge procedure used constant current discharge at 2 A.",
+    "relevant_docs": ["nasa_test_procedures.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What charge current was used in the NASA charge procedure?",
+    "ground_truth": "The NASA charge procedure used 1.5 A until 4.2 V.",
+    "relevant_docs": ["nasa_test_procedures.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "Which ambient temperatures were tested by NASA ARC?",
+    "ground_truth": "The tested ambient temperatures were 4 C, 24 C, and 43 C.",
+    "relevant_docs": ["nasa_test_procedures.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What does rolling capacity standard deviation above 0.05 Ah indicate?",
+    "ground_truth": "Rolling standard deviation above 0.05 Ah is an instability signal.",
+    "relevant_docs": ["degradation_guide.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "What fast charge rate is the maximum for a 2 Ah cell?",
+    "ground_truth": "Maximum fast charge rate is 2C, or 4.0 A for a 2 Ah cell.",
+    "relevant_docs": ["charging_protocols.txt"],
+    "category": "factual"
+  },
+  {
+    "question": "A battery is below 2.5 V during discharge and above 45 C. Which faults apply and how urgent are they?",
+    "ground_truth": "F-02 undervoltage and F-04 overtemperature both apply, and both are critical immediate-action faults.",
+    "relevant_docs": ["battery_fault_manual.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "If a 2 Ah battery measures 1.55 Ah, should it be scheduled for replacement?",
+    "ground_truth": "Yes. 1.55 Ah is below the 1.6 Ah 80 percent replacement threshold.",
+    "relevant_docs": ["charging_protocols.txt", "degradation_guide.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "Why should charging current be reduced above 40 C?",
+    "ground_truth": "Above 40 C, current should be reduced by 50 percent because heat and degradation risk increase.",
+    "relevant_docs": ["charging_protocols.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "Why is a sudden voltage collapse with a temperature spike critical?",
+    "ground_truth": "That pattern suggests separator degradation or internal short risk and requires immediate replacement.",
+    "relevant_docs": ["battery_failure_modes.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "Why can elevated temperature shorten NASA battery cycle life?",
+    "ground_truth": "Elevated temperature accelerates degradation; B0029-B0032 at 43 C reached about 40 cycles to EOL.",
+    "relevant_docs": ["nasa_test_procedures.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "What does impedance rise without proportional capacity fade suggest?",
+    "ground_truth": "It suggests electrolyte decomposition or resistance-related degradation.",
+    "relevant_docs": ["battery_failure_modes.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "If capacity drop rate exceeds 2 percent per cycle, what should maintenance do?",
+    "ground_truth": "Treat it as accelerated aging or F-07 and alert maintenance or increase inspection frequency.",
+    "relevant_docs": ["battery_fault_manual.txt", "degradation_guide.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "How should a battery be charged below 10 C?",
+    "ground_truth": "Reduce charge current by 30 percent and extend the constant voltage phase.",
+    "relevant_docs": ["charging_protocols.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "What combination of readings suggests increased internal resistance?",
+    "ground_truth": "Voltage efficiency loss, current efficiency drop, temperature rise, or impedance rise suggest increased internal resistance.",
+    "relevant_docs": ["degradation_guide.txt", "battery_failure_modes.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "How is RUL estimated from current capacity and average drop rate?",
+    "ground_truth": "RUL is estimated as (current_capacity - 1.6) / avg_drop_rate for a 2 Ah cell.",
+    "relevant_docs": ["degradation_guide.txt"],
+    "category": "reasoning"
+  },
+  {
+    "question": "What is the warranty claim process for NASA batteries?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "Who manufactured the NASA ARC test batteries?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "What is the purchase price of each NASA 18650 cell?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "What cloud provider hosted the NASA testbed data acquisition system?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "What is the exact electrolyte chemistry formulation?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "What is the legal warranty period for NASA batteries in months?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "Which employee operated the NASA testbed on July 21 2010?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "What is the exact separator polymer used in the cells?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "What insurance policy covers thermal runaway damage?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  },
+  {
+    "question": "What is the shipping regulation classification for these exact cells?",
+    "ground_truth": "I don't have enough information in the documentation to answer this.",
+    "relevant_docs": [],
+    "category": "out_of_scope"
+  }
+]
